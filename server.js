@@ -24,15 +24,20 @@ app.post("/api/generate", async (req, res) => {
       });
     }
 
-    const {
-      product,
-      platform = "TikTok",
-      duration = 18,
-      scenes = 2,
-      style = "Natural",
-      background = "Sesuai produk",
-      dna = ""
-    } = req.body || {};
+    
+const {
+  product,
+  platform = "TikTok",
+  duration = 18,
+  scenes = 2,
+  style = "Natural",
+  background = "Sesuai produk",
+  dna = "",
+  character = "",
+  characterName = "",
+  characterClothing = ""
+} = req.body || {};
+
 
     if (!product || !String(product).trim()) {
       return res.status(400).json({
@@ -52,7 +57,20 @@ Product DNA / detail yang diketahui: ${dna || "Belum diberikan"}
 Durasi total: ${duration} detik
 Jumlah scene: ${scenes}
 Gaya: ${style}
-Latar: ${background}
+Latar: ${background} 
+Karakter AI:
+Nama karakter: ${characterName || "Belum ditentukan"}
+Deskripsi karakter: ${character || "Tidak ada"}
+Pakaian karakter: ${characterClothing || "Sesuai konsep"}
+
+ATURAN KONSISTENSI KARAKTER:
+1. Pertahankan wajah dan identitas karakter yang sama.
+2. Pertahankan warna kulit, rambut, dan ciri fisik.
+3. Pertahankan pakaian dan aksesori di setiap scene.
+4. Jangan mengganti karakter di tengah video.
+5. Semua scene harus menggunakan karakter yang sama.
+
+
 
 Susun:
 1. Ide cerita singkat

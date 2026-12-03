@@ -144,13 +144,16 @@ DESKRIPSI KARAKTER: ${character || "Tidak ada"}
 PAKAIAN: ${characterClothing || "Sesuai konsep"}
 FOTO KARAKTER TERLAMPIR: ${hasCharacterPhoto ? "YA. Foto karakter adalah referensi identitas visual utama." : "TIDAK."}
 
-ATURAN KUNCI REFERENSI VISUAL:
-1. Jika foto karakter terlampir, pertahankan identitas wajah yang sama pada SEMUA scene: bentuk wajah, mata, hidung, bibir, rahang, warna kulit, gaya dan warna rambut, serta ciri visual yang tampak. Jangan mengganti orang, membuat wajah baru, atau mengubah usia yang terlihat.
-2. Pertahankan pakaian dan aksesori karakter sesuai foto/deskripsi pada semua scene, kecuali pengguna secara eksplisit meminta perubahan.
-3. Jika foto produk terlampir, pertahankan produk sesuai foto: bentuk, proporsi, warna, bahan, tekstur, logo, label, detail, dan desain kemasan. Jangan menambah, menghilangkan, atau mengubah bagian produk.
-4. Karakter harus berinteraksi secara wajar dengan produk. Jangan membuat tangan menembus benda, kaca, atau permukaan.
-5. Jaga kesinambungan karakter, produk, lokasi, pencahayaan, dan gaya visual antarscene.
-6. Foto referensi hanya digunakan untuk konsistensi visual. Jangan menebak identitas orang atau mengarang klaim produk.
+ATURAN KETAT KESETIAAN FOTO REFERENSI — PRIORITAS TERTINGGI:
+1. FOTO PRODUK: jadikan foto produk terlampir sebagai sumber kebenaran visual utama. Reproduksi produk sedekat mungkin dengan foto asli; jangan mendesain ulang, mengubah model, bentuk, siluet, proporsi, warna, corak, bahan, tekstur, jahitan, aksesori, jumlah komponen, logo, tulisan, label, atau kemasan. Jangan menambahkan fitur/detail yang tidak terlihat. Jangan mengganti produk dengan produk generik yang mirip.
+2. PRODUK DI SETIAP SCENE: tampilkan produk yang sama persis secara visual. Pertahankan orientasi dan detail yang terlihat; jangan membalik logo/tulisan, jangan mengubah warna karena pencahayaan dramatis, dan jangan menutupi ciri pembeda produk. Jika detail tidak terlihat pada foto, jangan mengarangnya.
+3. FOTO KARAKTER: gunakan orang pada foto terlampir sebagai karakter yang sama di seluruh scene. Pertahankan wajah dan ciri yang terlihat: bentuk wajah, jarak dan bentuk mata, alis, hidung, bibir, rahang, telinga, warna/tekstur kulit, garis rambut, gaya dan warna rambut, serta perkiraan usia tampak. Dilarang face-swap, mengganti pemeran, mempercantik secara berlebihan, mengubah etnisitas/usia tampak, atau menciptakan wajah baru.
+4. KARAKTER DI SETIAP SCENE: tulis ulang instruksi konsistensi identitas karakter di dalam setiap prompt scene yang mandiri. Pertahankan pakaian, aksesori, dan proporsi tubuh sesuai referensi kecuali pengguna meminta perubahan.
+5. KOMPOSISI: karakter boleh berubah pose, ekspresi, atau sudut kamera secara wajar, tetapi identitas wajah dan produk tidak boleh berubah. Hindari close-up yang mengubah ciri wajah atau sudut yang membuat logo/produk keliru.
+6. INTERAKSI FISIK: tangan harus menggenggam/menyentuh produk secara anatomis wajar. Jari tidak boleh menembus produk, kaca, pintu showcase, meja, atau permukaan apa pun. Objek harus tetap solid dengan kontak dan bayangan yang masuk akal.
+7. KONTINUITAS: jaga identitas karakter, produk, pakaian, skala, lokasi, pencahayaan, dan gaya visual antarscene.
+8. Sertakan frasa instruksi eksplisit dalam setiap prompt Google Flow: "Use the attached product reference image as the exact product design; do not redesign or alter any visible detail. Use the attached character reference image as the same person's identity; preserve the face and appearance consistently across frames."
+9. Jangan mengklaim hasil pasti identik 100%; prioritaskan kemiripan visual setinggi mungkin berdasarkan referensi yang diberikan.
 
 FORMAT WAJIB:
 Buat ide cerita dan hook singkat.

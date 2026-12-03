@@ -1,0 +1,14 @@
+{
+  "name": "bangthio-ai",
+  "version": "0.2.0",
+  "private": true,
+  "description": "BangThio AI affiliate content prompt generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "openai": "^4.77.0"
+  }
+}

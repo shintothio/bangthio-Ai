@@ -67,14 +67,14 @@ Tandai bagian yang perlu dikonfirmasi.
 `;
 
     const response = await ai.models.generateContent({
-      model: model: "gemini-3.5-flash-lite",
-      contents: prompt,
-      config: {
-        systemInstruction:
-          "Kamu adalah creative strategist affiliate Indonesia. Buat output praktis, jujur, tidak mengarang klaim produk, dalam Bahasa Indonesia. Jangan menjanjikan hasil penjualan.",
-        temperature: 0.7
-      }
-    });
+  model: "gemini-3.5-flash-lite",
+  contents: prompt,
+  config: {
+    systemInstruction:
+      "Kamu adalah creative strategist affiliate Indonesia. Buat output praktis, jujur, tidak mengarang klaim produk, dalam Bahasa Indonesia. Jangan menjanjikan hasil penjualan.",
+    temperature: 0.7
+  }
+});
 
     res.json({
       result: response.text || "Tidak ada hasil."

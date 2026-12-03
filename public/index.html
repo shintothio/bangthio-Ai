@@ -29,7 +29,29 @@ button:disabled{opacity:.55}#output{white-space:pre-wrap;overflow-wrap:anywhere;
 <h2>Generator Konten</h2>
 <label>Nama / deskripsi produk</label><textarea id="product" placeholder="Contoh: TWS A9 Pro, warna hitam, earbuds dan charging case..."></textarea>
 <label>Foto produk (opsional, pratinjau saja untuk versi awal)</label><input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Pratinjau produk">
-<label>Product DNA / detail produk</label><textarea id="dna" placeholder="Bentuk, warna, material, tombol, port, isi paket, fitur yang sudah terverifikasi..."></textarea>
+<label>Product DNA / detail produk</label><textarea id="dna" placeholder="Bentuk, warna, material, tombol, port, isi paket, fitur yang sudah terverifikasi..."></textarea> 
+<hr>
+<h3>Karakter AI</h3>
+
+<label>Nama karakter</label>
+<input
+  id="characterName"
+  type="text"
+  placeholder="Contoh: Sarah"
+>
+
+<label>Deskripsi karakter</label>
+<textarea
+  id="character"
+  placeholder="Contoh: Wanita muda, rambut panjang hitam, wajah oval..."
+></textarea>
+
+<label>Pakaian karakter</label>
+<textarea
+  id="characterClothing"
+  placeholder="Contoh: Hoodie putih, celana jeans..."
+></textarea>
+
 <label>Platform</label><select id="platform"><option>TikTok</option><option>Shopee</option></select>
 <label>Durasi</label><select id="duration"><option>8</option><option>10</option><option selected>18</option><option>24</option><option>30</option><option>40</option></select>
 <label>Jumlah scene</label><select id="scenes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
@@ -48,7 +70,11 @@ $("generate").addEventListener("click",async()=>{
  const btn=$("generate");btn.disabled=true;$("status").textContent="Sedang membuat konten...";
  try{
   const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-   product:$("product").value,dna:$("dna").value,platform:$("platform").value,duration:$("duration").value,
+   product:$("product").value,dna:$("dna").value,characterName: $("characterName").value,
+character: $("character").value,
+characterClothing: $("characterClothing").value,characterName: $("characterName").value,
+character: $("character").value,
+characterClothing: $("characterClothing").value,platform:$("platform").value,duration:$("duration").value,
    scenes:$("scenes").value,style:$("style").value,background:$("background").value
   })});
   const data=await r.json();if(!r.ok)throw new Error(data.error||"Permintaan gagal");

@@ -1,9 +1,14 @@
 const express = require("express");
 const { GoogleGenAI } = require("@google/genai");
 const path = require("path");
+const installCommercial = require("./commercial");
 const app = express();
 
 app.use(express.json({ limit: "20mb" }));
+
+// Sistem akun, lifetime access, dan batas penggunaan
+installCommercial(app);
+
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/health", (_req, res) => res.json({

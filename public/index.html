@@ -70,12 +70,17 @@ $("generate").addEventListener("click",async()=>{
  const btn=$("generate");btn.disabled=true;$("status").textContent="Sedang membuat konten...";
  try{
   const r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-   product:$("product").value,dna:$("dna").value,characterName: $("characterName").value,
+  product: $("product").value,
+dna: $("dna").value,
+characterName: $("characterName").value,
 character: $("character").value,
-characterClothing: $("characterClothing").value,characterName: $("characterName").value,
-character: $("character").value,
-characterClothing: $("characterClothing").value,platform:$("platform").value,duration:$("duration").value,
-   scenes:$("scenes").value,style:$("style").value,background:$("background").value
+characterClothing: $("characterClothing").value,
+platform: $("platform").value,
+duration: $("duration").value,
+scenes: $("scenes").value,
+style: $("style").value,
+background: $("background").value
+
   })});
   const data=await r.json();if(!r.ok)throw new Error(data.error||"Permintaan gagal");
   $("output").textContent=data.result;$("status").textContent="Selesai.";

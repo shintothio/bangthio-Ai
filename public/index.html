@@ -110,6 +110,31 @@ button:active{transform:scale(.99)}button:disabled{opacity:.55;cursor:wait}
     <div><label>Gaya Konten</label><select id="style"><option>Natural</option><option>Lucu</option><option>Review jujur</option><option>Hype</option><option>Storytelling</option></select></div>
    </div>
    <label>Latar / Lokasi</label><input id="background" value="Sesuai produk">
+   <hr>
+<div class="section-title">Akun BangThio AI</div>
+
+<label>Email</label>
+<input id="accountEmail" type="email" placeholder="Masukkan email">
+
+<label>Password</label>
+<input id="accountPassword" type="password" placeholder="Minimal 10 karakter">
+
+<div class="form-two">
+  <button type="button" onclick="accountAction('register')">Daftar Akun</button>
+  <button type="button" class="secondary" onclick="accountAction('login')">Login</button>
+</div>
+
+<label>Kode Setup Admin</label>
+<input id="adminSetupToken" type="password" placeholder="Khusus pemilik aplikasi">
+
+<button type="button" id="claimAdmin" class="secondary">
+  Aktifkan Akun Admin
+</button>
+
+<div id="accountStatus" class="small">
+  Silakan daftar atau login.
+</div>
+<hr>
    <button id="generate">▶ &nbsp; Buat Konten dengan AI ✨</button>
    <div id="status" class="small">BangThio AI siap menggunakan Google Gemini.</div>
   </section>
@@ -119,7 +144,104 @@ button:active{transform:scale(.99)}button:disabled{opacity:.55;cursor:wait}
   </section>
  </div>
 </main>
-<script>
+let accountToken = localStorage.getItem("bt_token") || "";
+
+const originalFetch = window.fetch.bind(window);
+
+window.fetch = (url, options = {}) => {
+  const headers = new Headers(options.headers || {});
+  if (accountToken) {
+    headers.set("Authorization", "Bearer " + accountToken);
+  }
+  return originalFetch(url, { ...options, headers });
+};
+
+async function accountAction(action) {
+  const status = document.getElementById("accountStatus");
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+
+  if (!email || !password) {
+    status.textContent = "Isi email dan password.";
+    return;
+  }
+
+  status.textContent = "Memproses akun...";
+
+  try {
+    const response = await fetch("/api/account/" + action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Proses gagal.");
+
+    accountToken = data.token;
+    localStorage.setItem("bt_token", accountToken);
+    await updateAccountStatus();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+async function updateAccountStatus() {
+  const status = document.getElementById("accountStatus");
+
+  if (!accountToken) {
+    status.textContent = "Silakan daftar atau login.";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/account/me");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Gagal memuat akun.");
+
+    status.textContent =
+      "Login: " + data.user.email +
+      " | Lifetime: " + (data.user.lifetime_access ? "AKTIF" : "BELUM AKTIF") +
+      " | Kuota: " + data.usage.generations + "/" + data.limits.generations;
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+document.getElementById("claimAdmin").onclick = async () => {
+  const status = document.getElementById("accountStatus");
+  const setupToken = document.getElementById("adminSetupToken").value.trim();
+
+  if (!accountToken) {
+    status.textContent = "Login dahulu dengan akun admin.";
+    return;
+  }
+
+  if (!setupToken) {
+    status.textContent = "Masukkan kode setup admin.";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/account/admin/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ setupToken })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Setup admin gagal.");
+
+    document.getElementById("adminSetupToken").value = "";
+    status.textContent = data.message;
+    await updateAccountStatus();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+};
+
+updateAccountStatus();
+ <script>
 const $=id=>document.getElementById(id);let productPhoto=null,characterPhoto=null;
 const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 $("photo").onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>6*1024*1024){$("status").textContent="Pilih foto produk JPG, PNG, atau WEBP maksimal 6 MB." ;e.target.value="";return}try{let u=await readFile(f);productPhoto={mimeType:f.type,data:u.split(",")[1]};$("preview").src=u;$("preview").style.display="block";$("combinedProductPreview").src=u;$("combinedProductPreview").style.display="block";$("productPreviewLabel").textContent=f.name;$("status").textContent="Foto produk siap."}catch(_){$("status").textContent="Gagal membaca foto produk."}};

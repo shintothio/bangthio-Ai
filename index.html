@@ -89,6 +89,35 @@ button:active{transform:scale(.99)}button:disabled{opacity:.55;cursor:wait}
    <label>Product DNA / Detail Produk</label><textarea id="dna" placeholder="Warna, bentuk, material, fitur yang terverifikasi..."></textarea>
    <hr><div class="section-title">Karakter AI</div>
    <label>Foto Referensi Karakter (opsional)</label><input id="characterPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="characterPreview" class="preview" alt="Foto karakter">
+   <div class="section-title">Akun BangThio AI</div>
+
+<label>Email</label>
+<input id="accountEmail" type="email" placeholder="Masukkan email">
+
+<label>Password</label>
+<input id="accountPassword" type="password" placeholder="Minimal 10 karakter">
+
+<div class="form-two">
+  <button type="button" onclick="accountAction('register')">
+    Daftar Akun
+  </button>
+  <button type="button" onclick="accountAction('login')">
+    Login
+  </button>
+</div>
+
+<label>Kode Setup Admin</label>
+<input id="adminSetupToken" type="password"
+placeholder="Khusus pemilik aplikasi">
+
+<button type="button" id="claimAdmin" class="secondary">
+  Aktifkan Akun Admin
+</button>
+
+<div id="accountStatus" class="small">
+  Silakan daftar atau login.
+</div>
+<hr>
    <button id="removePhoto" class="secondary" type="button" style="display:none">Hapus foto karakter</button>
    <div class="small">JPG, PNG, WEBP; maksimal 6 MB. Foto dikirim ke Gemini sebagai acuan visual.</div>
     <div class="reference-panel" id="referencePanel">

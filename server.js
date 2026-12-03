@@ -32,7 +32,8 @@ app.post("/api/generate", async (req, res) => {
       characterName = "",
       characterClothing = "",
       productPhoto = null,
-      characterPhoto = null
+      characterPhoto = null,
+      customStory = ""
     } = req.body || {};
 
     if (!product || !String(product).trim()) {
@@ -76,7 +77,8 @@ app.post("/api/generate", async (req, res) => {
       characterName,
       characterClothing,
       hasProductPhoto: Boolean(productPhoto),
-      hasCharacterPhoto: Boolean(characterPhoto)
+      hasCharacterPhoto: Boolean(characterPhoto),
+      customStory
     });
 
     const imageParts = [];
@@ -113,6 +115,29 @@ app.post("/api/generate", async (req, res) => {
   }
 });
 
+
+app.post("/api/scene-preview", async (req, res) => {
+  try {
+    if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "GEMINI_API_KEY belum dipasang." });
+    const { scenePrompt = "", productPhoto = null, characterPhoto = null } = req.body || {};
+    if (!String(scenePrompt).trim()) return res.status(400).json({ error: "Prompt scene wajib diisi." });
+    const valid = ["image/jpeg", "image/png", "image/webp"];
+    const parts = [];
+    for (const [photo, label] of [[productPhoto, "PRODUCT"], [characterPhoto, "CHARACTER"]]) {
+      if (!photo) continue;
+      if (!valid.includes(photo.mimeType) || typeof photo.data !== "string" || photo.data.length > 8500000) throw new Error("Foto referensi tidak valid atau terlalu besar.");
+      parts.push({ text: "REFERENCE IMAGE " + label + ". Preserve identity and visible details faithfully." });
+      parts.push({ inlineData: { mimeType: photo.mimeType, data: photo.data } });
+    }
+    parts.push({ text: "Generate one photorealistic storyboard still for this exact scene. Follow its described pose, action, expression, camera framing and product interaction; do not use a generic repeated pose. Preserve the same person's face from the character reference and the exact visible product design from the product reference. Hands must contact objects naturally. No text, watermark, collage or panels. Scene prompt:\n" + scenePrompt });
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const response = await ai.models.generateContent({ model: "gemini-2.5-flash-image", contents: parts, config: { responseModalities: ["IMAGE"] } });
+    const img = (response.candidates?.[0]?.content?.parts || []).find(x => x.inlineData?.data);
+    if (!img) throw new Error("Gemini tidak mengembalikan gambar. Pastikan API key memiliki akses ke model image generation.");
+    res.json({ image: "data:" + (img.inlineData.mimeType || "image/png") + ";base64," + img.inlineData.data });
+  } catch (err) { console.error("Scene preview error:", err?.message || err); res.status(500).json({ error: err?.message || "Preview gagal." }); }
+});
+
 function buildPrompt({
   product,
   platform,
@@ -125,7 +150,8 @@ function buildPrompt({
   characterName,
   characterClothing,
   hasProductPhoto,
-  hasCharacterPhoto
+  hasCharacterPhoto,
+  customStory
 }) {
   return `
 Buat paket konten affiliate ${platform} berbahasa Indonesia.
@@ -138,6 +164,8 @@ DURASI TOTAL: ${duration} detik
 JUMLAH SCENE: ${scenes}
 GAYA: ${style}
 LATAR: ${background}
+IDE CERITA CUSTOM: ${customStory || "Tidak ada; buat ide kreatif berdasarkan produk."}
+Jika ide custom diisi, ikuti inti cerita pengguna dan kembangkan menjadi scene tanpa mengubah maksudnya.
 
 KARAKTER: ${characterName || "Belum ditentukan"}
 DESKRIPSI KARAKTER: ${character || "Tidak ada"}

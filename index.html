@@ -127,5 +127,74 @@ $("removePhoto").onclick=()=>{characterPhoto=null;$("characterPhoto").value="";$
 function renderResult(t){let out=$("output");out.innerHTML="";let re=/SCENE\s+\d+\s*[:：-]/gi,ms=[...t.matchAll(re)];if(!ms.length){out.textContent=t;return}if(ms[0].index){let intro=document.createElement("div");intro.className="intro-block";intro.textContent=t.slice(0,ms[0].index).trim();out.appendChild(intro)}ms.forEach((m,i)=>{let block=t.slice(m.index,i+1<ms.length?ms[i+1].index:t.length).trim(),card=document.createElement("div");card.className="scene-card";let h=document.createElement("h3");h.textContent=m[0].replace(/[:：-]/,"").trim();let body=document.createElement("div");body.className="scene-prompt";body.textContent=block.slice(m[0].length).trim();let b=document.createElement("button");b.textContent="▢ Salin Prompt";b.onclick=async()=>{await navigator.clipboard.writeText(block);$("status").textContent=h.textContent+" berhasil disalin."};card.append(h,body,b);out.appendChild(card)})}
 $("generate").onclick=async()=>{if(!$("product").value.trim()){$("status").textContent="Nama produk wajib diisi.";return}let b=$("generate");b.disabled=true;$("status").textContent="Sedang membuat konten...";try{let payload={product:$("product").value,dna:$("dna").value,characterName:$("characterName").value,character:$("character").value,characterClothing:$("characterClothing").value,platform:$("platform").value,duration:$("duration").value,scenes:$("scenes").value,style:$("style").value,background:$("background").value,productPhoto,characterPhoto};let r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal");renderResult(d.result||"Tidak ada hasil");$("status").textContent="Selesai. Salin prompt per scene menggunakan tombol masing-masing."}catch(e){$("status").textContent=e.message}finally{b.disabled=false}};
 $("copyAll").onclick=async()=>{await navigator.clipboard.writeText($("output").innerText);$("status").textContent="Semua hasil disalin."};
+let accountToken = localStorage.getItem("bt_token") || "";
+
+// Otomatis mengirim token untuk generate dan preview
+const originalFetch = window.fetch.bind(window);
+window.fetch = (url, options = {}) => {
+  const headers = new Headers(options.headers || {});
+  if (accountToken) {
+    headers.set("Authorization", "Bearer " + accountToken);
+  }
+  return originalFetch(url, { ...options, headers });
+};
+
+async function accountAction(action) {
+  const status = document.getElementById("accountStatus");
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+
+  if (!email || !password) {
+    status.textContent = "Isi email dan password terlebih dahulu.";
+    return;
+  }
+
+  status.textContent = "Memproses akun...";
+
+  try {
+    const response = await fetch("/api/account/" + action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Proses gagal.");
+
+    accountToken = data.token;
+    localStorage.setItem("bt_token", accountToken);
+    await updateAccountStatus();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+
+function accountLogout() {
+  accountToken = "";
+  localStorage.removeItem("bt_token");
+  document.getElementById("accountStatus").textContent = "Kamu sudah logout.";
+}
+
+async function updateAccountStatus() {
+  if (!accountToken) return;
+
+  const status = document.getElementById("accountStatus");
+
+  try {
+    const response = await fetch("/api/account/me");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Gagal memuat akun.");
+
+    status.textContent =
+      "Login: " + data.user.email +
+      " | Lifetime: " + (data.user.lifetime_access ? "AKTIF" : "BELUM AKTIF") +
+      " | Kuota: " + data.usage.generations + "/" + data.limits.generations;
+  } catch (error) {
+    status.textContent = error.message;
+    accountLogout();
+  }
+}
+
+updateAccountStatus();
 </script>
 </body></html>

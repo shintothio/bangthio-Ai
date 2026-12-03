@@ -1,118 +1,95 @@
-
 const express = require("express");
 const { GoogleGenAI } = require("@google/genai");
 const path = require("path");
-
 const app = express();
-
-app.use(express.json({ limit: "12mb" }));
+app.use(express.json({ limit: "10mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/api/health", (_req, res) => {
-  res.json({
-    ok: true,
-    app: "BangThio AI",
-    aiConfigured: Boolean(process.env.GEMINI_API_KEY)
-  });
-});
+app.get("/api/health", (_req, res) => res.json({
+  ok: true, app: "BangThio AI", aiConfigured: Boolean(process.env.GEMINI_API_KEY)
+}));
 
 app.post("/api/generate", async (req, res) => {
   try {
-    if (!process.env.GEMINI_API_KEY) {
-      return res.status(503).json({
-        error: "Gemini belum aktif. GEMINI_API_KEY belum dipasang."
-      });
-    }
-
-    
-const {
-  product,
-  platform = "TikTok",
-  duration = 18,
-  scenes = 2,
-  style = "Natural",
-  background = "Sesuai produk",
-  dna = "",
-  character = "",
-  characterName = "",
-  characterClothing = ""
-} = req.body || {};
-
-
-    if (!product || !String(product).trim()) {
-      return res.status(400).json({
-        error: "Nama atau deskripsi produk wajib diisi."
-      });
-    }
-
-    const ai = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY
+    if (!process.env.GEMINI_API_KEY) return res.status(503).json({
+      error: "Gemini belum aktif. GEMINI_API_KEY belum dipasang."
+    });
+    const {
+      product, platform = "TikTok", duration = 18, scenes = 2,
+      style = "Natural", background = "Sesuai produk", dna = "",
+      character = "", characterName = "", characterClothing = "",
+      characterPhoto = null
+    } = req.body || {};
+    if (!product || !String(product).trim()) return res.status(400).json({
+      error: "Nama atau deskripsi produk wajib diisi."
     });
 
-    const prompt = `
-Buat paket konten affiliate ${platform}.
+    let contents;
+    const prompt = buildPrompt({
+      product, platform, duration, scenes, style, background, dna,
+      character, characterName, characterClothing, hasPhoto: Boolean(characterPhoto)
+    });
+    if (characterPhoto) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(characterPhoto.mimeType) ||
+          typeof characterPhoto.data !== "string" || characterPhoto.data.length > 8500000) {
+        return res.status(400).json({
+          error: "Foto karakter tidak valid atau terlalu besar. Gunakan JPG/PNG/WEBP maksimal 6 MB."
+        });
+      }
+      contents = [
+        { inlineData: { mimeType: characterPhoto.mimeType, data: characterPhoto.data } },
+        { text: prompt }
+      ];
+    } else contents = prompt;
 
-Produk: ${product}
-Product DNA / detail yang diketahui: ${dna || "Belum diberikan"}
-Durasi total: ${duration} detik
-Jumlah scene: ${scenes}
-Gaya: ${style}
-Latar: ${background} 
-Karakter AI:
-Nama karakter: ${characterName || "Belum ditentukan"}
-Deskripsi karakter: ${character || "Tidak ada"}
-Pakaian karakter: ${characterClothing || "Sesuai konsep"}
-
-ATURAN KONSISTENSI KARAKTER:
-1. Pertahankan wajah dan identitas karakter yang sama.
-2. Pertahankan warna kulit, rambut, dan ciri fisik.
-3. Pertahankan pakaian dan aksesori di setiap scene.
-4. Jangan mengganti karakter di tengah video.
-5. Semua scene harus menggunakan karakter yang sama.
-
-
-
-Susun:
-1. Ide cerita singkat
-2. Hook pembuka
-3. Naskah voiceover/dialog per scene dengan durasi masuk akal
-4. Prompt Google Flow per scene dalam bahasa Inggris untuk visual, tetapi dialog tetap Bahasa Indonesia
-5. Kunci konsistensi produk, karakter, latar, kamera, dan audio. Dialog hanya diucapkan sekali dan tidak berulang.
-6. Caption, hashtag relevan, dan CTA sesuai platform.
-
-Jangan membuat spesifikasi atau keunggulan produk yang tidak ada datanya.
-Tandai bagian yang perlu dikonfirmasi.
-`;
-
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const response = await ai.models.generateContent({
-  model: "gemini-3.5-flash-lite",
-  contents: prompt,
-  config: {
-    systemInstruction:
-      "Kamu adalah creative strategist affiliate Indonesia. Buat output praktis, jujur, tidak mengarang klaim produk, dalam Bahasa Indonesia. Jangan menjanjikan hasil penjualan.",
-    temperature: 0.7
-  }
-});
-
-    res.json({
-      result: response.text || "Tidak ada hasil."
+      model: "gemini-3.5-flash-lite",
+      contents,
+      config: {
+        systemInstruction: "Kamu adalah creative strategist affiliate Indonesia. Buat output praktis, jujur, tidak mengarang klaim produk, dalam Bahasa Indonesia. Jangan menjanjikan hasil penjualan.",
+        temperature: 0.7
+      }
     });
-
-  
-} catch (err) {
+    res.json({ result: response.text || "Tidak ada hasil." });
+  } catch (err) {
     const message = err?.message || String(err);
-
     console.error("Gemini Generate error:", message);
-
-    res.status(500).json({
-      error: message
-    });
+    res.status(500).json({ error: message });
   }
-
 });
+
+function buildPrompt({ product, platform, duration, scenes, style, background, dna, character, characterName, characterClothing, hasPhoto }) {
+  return `
+Buat paket konten affiliate ${platform} berbahasa Indonesia.
+PRODUK: ${product}
+DETAIL PRODUK YANG DIKETAHUI: ${dna || "Belum diberikan"}
+DURASI TOTAL: ${duration} detik
+JUMLAH SCENE: ${scenes}
+GAYA: ${style}
+LATAR: ${background}
+KARAKTER: ${characterName || "Belum ditentukan"}
+DESKRIPSI KARAKTER: ${character || "Tidak ada"}
+PAKAIAN: ${characterClothing || "Sesuai konsep"}
+FOTO REFERENSI: ${hasPhoto ? "Foto terlampir; jadikan acuan utama wajah dan penampilan yang terlihat. Jangan menebak identitas orang." : "Tidak ada."}
+
+ATURAN KONSISTENSI:
+- Pertahankan wajah, rambut, warna kulit, ciri visual yang terlihat, dan pakaian karakter pada semua scene.
+- Pertahankan produk sesuai detail yang diberikan; jangan mengarang fitur atau klaim.
+- Jaga kesinambungan lokasi, pencahayaan, dan gaya visual antarscene.
+
+FORMAT WAJIB:
+Buat ide cerita dan hook singkat.
+Kemudian setiap scene harus memakai format:
+SCENE 1:
+GOOGLE FLOW PROMPT:
+[Tulis SATU prompt lengkap siap ditempel ke Google Flow. Deskripsi visual, kamera, gerakan, ekspresi, pencahayaan, dan arahan teknis dalam bahasa Inggris. Dialog yang diucapkan harus berbahasa Indonesia dan ditulis langsung di dalam prompt dengan tanda kutip. Sertakan durasi scene, instruksi spoken dialogue dan lip-sync. Dialog tidak boleh diulang.]
+
+Ulangi sesuai jumlah scene. Setiap scene harus mandiri dan bisa disalin sendiri, tetapi karakter, produk, dan visual tetap konsisten.
+Jangan buat bagian dialog terpisah. Dialog wajib menyatu di dalam GOOGLE FLOW PROMPT.
+Setelah semua scene, buat CAPTION & CTA terpisah. Caption, CTA, dan hashtag tidak boleh masuk ke prompt scene.
+Tandai informasi produk yang perlu dikonfirmasi.`;
+}
 
 const port = process.env.PORT || 3000;
-
-app.listen(port, "0.0.0.0", () => {
-  console.log(`BangThio AI running on ${port}`);
-});
+app.listen(port, "0.0.0.0", () => console.log(`BangThio AI running on ${port}`));

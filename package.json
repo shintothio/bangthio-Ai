@@ -1,15 +1,16 @@
-
 {
-  "name": "bangthio-ai",
-  "version": "0.2.0",
-  "private": true,
-  "description": "BangThio AI affiliate content prompt generator",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.21.2",
-    "@google/genai": "^1.0.0"
-  }
+"name": "bangthio-ai",
+"version": "0.3.0",
+"private": true,
+"description": "BangThio AI affiliate content generator",
+"main": "server.js",
+"scripts": {
+"start": "node server.js"
+},
+"dependencies": {
+"express": "^4.21.2",
+"@google/genai": "^1.0.0",
+"pg": "^8.13.1",
+"bcryptjs": "^2.4.3"
+}
 }

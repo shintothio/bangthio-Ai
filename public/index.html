@@ -7,7 +7,7 @@
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--mint:#67e6bd;--muted:#a6b4c8}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101c2c);color:#f4f7fb;font:16px system-ui,sans-serif}
 header{padding:22px max(20px,calc((100% - 980px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--mint);color:#082018;display:grid;place-items:center;font-weight:900}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--mint);color:#082018;displa wey:grid;place-items:center;font-weight:900}
 main{max-width:980px;margin:30px auto;padding:0 18px}.tag{color:var(--mint);font-size:13px;font-weight:700;letter-spacing:.12em}
 h1{font-size:clamp(28px,5vw,42px);margin:8px 0}p{color:var(--muted);line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
@@ -36,7 +36,7 @@ button:disabled{opacity:.55}#output{white-space:pre-wrap;overflow-wrap:anywhere;
 <label>Gaya konten</label><select id="style"><option>Natural</option><option>Lucu</option><option>Review jujur</option><option>Hype</option><option>Storytelling</option></select>
 <label>Latar / lokasi</label><input id="background" value="Sesuai produk">
 <button id="generate">Buat Konten dengan AI</button>
-<div class="small" id="status">AI memerlukan OPENAI_API_KEY yang dipasang di server.</div>
+<div class="small" id="status">BangThio AI siap menggunakan Google Gemini.</div>      
 </section>
 <section class="card"><h2>Hasil Konten</h2><div id="output">Hasil prompt akan muncul di sini setelah generator AI aktif.</div><button id="copy" type="button">Salin hasil</button></section>
 </div>

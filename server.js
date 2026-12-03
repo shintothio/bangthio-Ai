@@ -80,13 +80,17 @@ Tandai bagian yang perlu dikonfirmasi.
       result: response.text || "Tidak ada hasil."
     });
 
-  } catch (err) {
-    console.error("Gemini Generate error:", err);
+  
+} catch (err) {
+    const message = err?.message || String(err);
+
+    console.error("Gemini Generate error:", message);
 
     res.status(500).json({
-      error: "Gagal membuat konten. Periksa konfigurasi Gemini API."
+      error: message
     });
   }
+
 });
 
 const port = process.env.PORT || 3000;

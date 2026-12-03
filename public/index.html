@@ -1,42 +1,112 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BangThio AI</title>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BangThio AI — Affiliate Content Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364e;--mint:#67e6bd;--muted:#a6b4c8}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101c2c);color:#f4f7fb;font:16px system-ui,sans-serif}
-header{padding:22px max(20px,calc((100% - 980px)/2));border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--mint);color:#082018;display:grid;place-items:center;font-weight:900}
-main{max-width:980px;margin:30px auto;padding:0 18px}.tag{color:var(--mint);font-size:13px;font-weight:700;letter-spacing:.12em}
-h1{font-size:clamp(28px,5vw,42px);margin:8px 0}p{color:var(--muted);line-height:1.55}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-label{display:block;font-size:14px;color:#dce6f4;margin:14px 0 7px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1423;color:white;font:inherit}
-textarea{min-height:92px;resize:vertical}button{border:0;border-radius:11px;background:var(--mint);color:#062219;font-weight:800;padding:13px 18px;font-size:15px;width:100%;margin-top:14px;cursor:pointer}
-.secondary{background:#26364e;color:white}.small{font-size:12px;color:var(--muted)}.preview{max-width:100%;max-height:200px;display:none;margin-top:10px;border-radius:10px}
-.scene-card{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#0b1423}.scene-card h3{color:var(--mint);margin:0 0 10px}.scene-prompt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
-</style></head><body>
-<header><div class="logo">BT</div><div><strong>BangThio AI</strong><div class="small">Affiliate Content Studio</div></div></header>
-<main><div class="tag">AI CONTENT WORKSPACE</div><h1>Buat konten affiliate lebih terarah.</h1><p>Susun ide cerita, dialog, dan prompt Google Flow untuk TikTok atau Shopee.</p>
-<div class="grid"><section class="card"><h2>Generator Konten</h2>
-<label>Nama / deskripsi produk</label><textarea id="product" placeholder="Contoh: TWS A9 Pro, warna hitam..." required></textarea>
-<label>Foto produk (opsional, pratinjau saja)</label><input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Pratinjau produk">
-<label>Product DNA / detail produk</label><textarea id="dna" placeholder="Bentuk, warna, material, fitur terverifikasi..."></textarea><hr><h3>Karakter AI</h3>
-<label>Foto referensi karakter (opsional)</label><input id="characterPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="characterPreview" class="preview" alt="Foto karakter">
-<button id="removePhoto" class="secondary" type="button" style="display:none">Hapus foto karakter</button><div class="small">JPG, PNG, WEBP; maksimal 6 MB. Foto dikirim ke Gemini sebagai acuan visual.</div>
-<label>Nama karakter</label><input id="characterName" placeholder="Contoh: Sarah">
-<label>Deskripsi karakter</label><textarea id="character" placeholder="Ciri visual karakter..."></textarea>
-<label>Pakaian karakter</label><textarea id="characterClothing" placeholder="Deskripsi pakaian..."></textarea>
-<label>Platform</label><select id="platform"><option>TikTok</option><option>Shopee</option></select>
-<label>Durasi total</label><select id="duration"><option>8</option><option>10</option><option selected>18</option><option>24</option><option>30</option><option>40</option></select>
-<label>Jumlah scene</label><select id="scenes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
-<label>Gaya konten</label><select id="style"><option>Natural</option><option>Lucu</option><option>Review jujur</option><option>Hype</option><option>Storytelling</option></select>
-<label>Latar / lokasi</label><input id="background" value="Sesuai produk"><button id="generate">Buat Konten dengan AI</button><div id="status" class="small">BangThio AI siap menggunakan Google Gemini.</div>
-</section><section class="card"><h2>Hasil Konten</h2><div id="output">Hasil prompt akan muncul di sini.</div><button id="copyAll" class="secondary">Salin semua hasil</button></section></div></main>
+:root{color-scheme:dark;--bg:#050b1d;--panel:#0d1b35;--panel2:#101f3d;--line:#25466f;--cyan:#35e8ef;--blue:#3d8dff;--violet:#9b55ff;--pink:#f06be8;--text:#f5f7ff;--muted:#a9bad8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 8% 15%,#152b75 0,transparent 33%),radial-gradient(ellipse at 92% 90%,#38116c 0,transparent 28%),linear-gradient(135deg,#050b1d,#08132c 55%,#070d22);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{height:76px;padding:0 max(22px,calc((100% - 1440px)/2));display:flex;align-items:center;gap:14px;border-bottom:1px solid #253b66;background:rgba(4,10,27,.88);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#46f3f1,#3c83ff);color:#06132b;font-size:19px;font-weight:950;box-shadow:0 0 25px #2dcde966}
+.brand strong{font-size:19px;letter-spacing:-.5px}.brand strong span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:-3px}
+nav{margin-left:auto;display:flex;align-items:center;gap:8px}nav a{color:#dce7ff;text-decoration:none;padding:9px 14px;border-radius:24px;font-size:13px}nav a.active{background:linear-gradient(100deg,#164d8b,#24216c);border:1px solid #3e80d5;color:#8ffaff;box-shadow:0 0 20px #267bff44}
+main{max-width:1440px;margin:auto;padding:34px 28px 60px}
+.hero{position:relative;overflow:hidden;min-height:270px;padding:20px 28px 28px;border-radius:24px;margin-bottom:24px;background:radial-gradient(ellipse at 78% 45%,#243b9b 0,transparent 34%),linear-gradient(110deg,rgba(13,30,77,.94),rgba(7,16,43,.86) 58%,rgba(40,17,91,.65));border:1px solid #244b91;box-shadow:inset 0 1px #ffffff12,0 18px 55px #02081777}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #3be9ff77;border-radius:50%;width:360px;height:130px;right:8%;top:75px;transform:rotate(-24deg);box-shadow:0 0 22px #22bfff55}
+.hero:after{width:300px;height:105px;right:11%;top:94px;border-color:#c05dff99;transform:rotate(28deg)}
+.hero-copy{position:relative;z-index:1;max-width:650px}
+.eyebrow{display:inline-block;padding:5px 14px;border:1px solid #8054ff;border-radius:20px;background:#38218b99;color:#fff;font-size:12px;font-weight:850;letter-spacing:.09em}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-1.8px;margin:14px 0 12px;max-width:650px}
+.hero p{color:#d0dcfa;font-size:16px;max-width:560px;margin:0}
+.features{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.feature{padding:9px 13px;border-radius:13px;background:#102b55cc;border:1px solid #2d5c9b;font-size:12px;font-weight:700;box-shadow:inset 0 1px #ffffff12}.feature:nth-child(2){border-color:#7750d5}.feature:nth-child(3){border-color:#b14fba}
+.platforms{position:absolute;right:4%;top:28px;z-index:1;display:flex;flex-direction:column;gap:10px}.platforms span{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:21px;background:#07142d;border:1px solid #39d9ff;box-shadow:0 0 20px #16cfff77}
+.workspace{display:grid;grid-template-columns:minmax(340px,.88fr) minmax(0,1.12fr);gap:18px;align-items:start}
+.card{min-width:0;border:1px solid #2875aa;border-radius:23px;padding:22px;background:linear-gradient(145deg,rgba(12,32,65,.97),rgba(8,20,44,.98));box-shadow:inset 0 1px #ffffff12,0 18px 50px #02081766}
+.results{border-color:#7b4fc3;background:linear-gradient(145deg,rgba(27,24,72,.97),rgba(8,24,51,.98))}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.head-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#1b8bcb,#6449d7);box-shadow:0 0 22px #3aabff55}
+.card h2{font-size:22px;letter-spacing:-.5px;margin:0}.sub{font-size:12px;color:var(--muted);margin:1px 0 0}
+label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:#e2ebff}
+input,select,textarea{width:100%;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid #31547f;background:#06152d;color:#f6f8ff;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35e8ef1b}
+input[type=file]{font-size:12px;padding:9px}textarea{min-height:74px;resize:vertical}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+hr{border:0;border-top:1px solid #42618a88;margin:20px 0}
+.section-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:850;margin:4px 0 8px;color:#f3d0ff}.section-title:before{content:"";width:4px;height:20px;border-radius:5px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.preview{display:none;max-width:100%;max-height:150px;object-fit:contain;margin-top:9px;padding:5px;border-radius:12px;background:#fff}
+.small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}
+button{border:0;border-radius:13px;padding:12px 16px;font:inherit;font-size:13px;font-weight:850;cursor:pointer;background:linear-gradient(100deg,#31e5ee,#367cff 65%,#b34dff);color:#04142a;box-shadow:0 0 22px #398fff66;transition:filter .15s,transform .15s}
+button:active{transform:scale(.99)}button:disabled{opacity:.55;cursor:wait}
+#generate{width:100%;margin-top:18px;padding:15px;font-size:15px}
+.secondary{background:linear-gradient(100deg,#182f56,#202b58);border:1px solid #42679c;color:#f0f6ff;box-shadow:none}
+#removePhoto{margin-top:9px;padding:8px 12px}
+.output-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.output-toolbar button{padding:9px 12px}
+#output{color:#e8efff;overflow-wrap:anywhere}
+.intro-block{padding:15px;border-radius:15px;background:linear-gradient(120deg,#30175d,#123a72);border:1px solid #8555c4;margin:10px 0 16px}
+.intro-block strong{display:block;color:#f28bea;font-size:15px;margin-bottom:4px}
+.scene-card{margin:13px 0;padding:15px;border-radius:17px;border:1px solid #315786;background:linear-gradient(140deg,#102a50,#0a1a35);box-shadow:inset 0 1px #ffffff0b}
+.scene-card h3{color:#8bf5f2;font-size:14px;margin:0 0 10px;letter-spacing:.04em}
+.scene-prompt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;color:#e6edff}
+.scene-card button{display:block;margin:12px 0 0 auto;padding:8px 12px;font-size:12px}
+#copyAll{white-space:nowrap}
+#status{padding:10px 12px;border-radius:11px;background:#0a2442;border:1px solid #28517b;margin-top:12px}
+@media(max-width:900px){main{padding:22px 16px 40px}.workspace{grid-template-columns:1fr}.hero{min-height:240px}.platforms{right:5%;top:35px}.hero-copy{max-width:75%}}
+@media(max-width:560px){header{height:66px;padding:0 14px}.brand strong{font-size:16px}nav{display:none}main{padding:18px 12px 34px}.hero{padding:18px 17px 22px;min-height:255px}.hero-copy{max-width:100%}.hero p{max-width:78%;font-size:13px}h1{font-size:32px;max-width:90%}.platforms{right:12px;top:18px;gap:7px}.platforms span{width:34px;height:34px;font-size:15px;border-radius:10px}.features{max-width:78%;gap:6px}.feature{font-size:10px;padding:7px 8px}.workspace{gap:13px}.card{padding:17px;border-radius:18px}.card h2{font-size:19px}.form-two{gap:9px}.output-toolbar{align-items:flex-start}.output-toolbar button{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">BT</div><div class="brand"><strong>BangThio <span>AI</span></strong><small>Affiliate Content Studio</small></div>
+ <nav><a class="active" href="#beranda">⌂ Beranda</a><a href="#hasil">◷ Hasil</a><a href="#generator">▦ Generator</a></nav>
+</header>
+<main id="beranda">
+ <section class="hero">
+  <div class="hero-copy">
+   <span class="eyebrow">AI CONTENT WORKSPACE</span>
+   <h1>Buat Konten Affiliate Lebih Terarah &amp; Profesional</h1>
+   <p>Susun ide cerita, dialog, dan prompt Google Flow untuk TikTok, Shopee, dan platform lainnya.</p>
+   <div class="features"><span class="feature">✧ Ide Cerita Kreatif</span><span class="feature">▣ Prompt Siap Pakai</span><span class="feature">✦ Cocok untuk Affiliate</span></div>
+  </div>
+  <div class="platforms" aria-hidden="true"><span>♪</span><span>▣</span><span>◎</span><span>▶</span></div>
+ </section>
+ <div class="workspace">
+  <section class="card" id="generator">
+   <div class="card-head"><div class="head-icon">✦</div><div><h2>Generator Konten</h2><div class="sub">Isi detail produk dan karakter, lalu buat konten dengan AI.</div></div></div>
+   <label>Nama / Deskripsi Produk *</label><textarea id="product" placeholder="Contoh: tas ransel wanita warna pink..." required></textarea>
+   <label>Foto Produk (opsional)</label><input id="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Pratinjau produk">
+   <label>Product DNA / Detail Produk</label><textarea id="dna" placeholder="Warna, bentuk, material, fitur yang terverifikasi..."></textarea>
+   <hr><div class="section-title">Karakter AI</div>
+   <label>Foto Referensi Karakter (opsional)</label><input id="characterPhoto" type="file" accept="image/jpeg,image/png,image/webp"><img id="characterPreview" class="preview" alt="Foto karakter">
+   <button id="removePhoto" class="secondary" type="button" style="display:none">Hapus foto karakter</button>
+   <div class="small">JPG, PNG, WEBP; maksimal 6 MB. Foto dikirim ke Gemini sebagai acuan visual.</div>
+   <label>Nama Karakter</label><input id="characterName" placeholder="Contoh: Nadia">
+   <label>Deskripsi Karakter</label><textarea id="character" placeholder="Ciri visual karakter..."></textarea>
+   <label>Pakaian Karakter</label><textarea id="characterClothing" placeholder="Deskripsi pakaian..."></textarea>
+   <div class="form-two">
+    <div><label>Platform</label><select id="platform"><option>TikTok</option><option>Shopee</option></select></div>
+    <div><label>Durasi Total</label><select id="duration"><option>8</option><option>10</option><option>18</option><option selected>24</option><option>30</option><option>40</option></select></div>
+    <div><label>Jumlah Scene</label><select id="scenes"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+    <div><label>Gaya Konten</label><select id="style"><option>Natural</option><option>Lucu</option><option>Review jujur</option><option>Hype</option><option>Storytelling</option></select></div>
+   </div>
+   <label>Latar / Lokasi</label><input id="background" value="Sesuai produk">
+   <button id="generate">▶ &nbsp; Buat Konten dengan AI ✨</button>
+   <div id="status" class="small">BangThio AI siap menggunakan Google Gemini.</div>
+  </section>
+  <section class="card results" id="hasil">
+   <div class="output-toolbar"><div class="card-head" style="margin:0"><div class="head-icon">▤</div><div><h2>Hasil Konten</h2><div class="sub">Ide cerita, dialog, dan prompt siap pakai untuk Google Flow.</div></div></div><button id="copyAll" class="secondary">▢ Salin Semua</button></div>
+   <div id="output">Hasil konten akan muncul di sini setelah kamu menekan tombol Buat Konten dengan AI.</div>
+  </section>
+ </div>
+</main>
 <script>
 const $=id=>document.getElementById(id);let characterPhoto=null;
 const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 $("photo").onchange=e=>{let f=e.target.files[0];if(f){$("preview").src=URL.createObjectURL(f);$("preview").style.display="block"}};
-$("characterPhoto").onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>6*1024*1024){$("status").textContent="Pilih JPG, PNG, atau WEBP maksimal 6 MB.";e.target.value="";return}try{let u=await readFile(f);characterPhoto={mimeType:f.type,data:u.split(",")[1]};$("characterPreview").src=u;$("characterPreview").style.display="block";$("removePhoto").style.display="block";$("status").textContent="Foto karakter siap."}catch(_){$("status").textContent="Gagal membaca foto."}};
+$("characterPhoto").onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>6*1024*1024){$("status").textContent="Pilih JPG, PNG, atau WEBP maksimal 6 MB.";e.target.value="";return}try{let u=await readFile(f);characterPhoto={mimeType:f.type,data:u.split(",")[1]};$("characterPreview").src=u;$("characterPreview").style.display="block";$("removePhoto").style.display="inline-block";$("status").textContent="Foto karakter siap."}catch(_){$("status").textContent="Gagal membaca foto."}};
 $("removePhoto").onclick=()=>{characterPhoto=null;$("characterPhoto").value="";$("characterPreview").style.display="none";$("removePhoto").style.display="none"};
-function renderResult(t){let out=$("output");out.innerHTML="";let re=/SCENE\s+\d+\s*[:：-]/gi,ms=[...t.matchAll(re)];if(!ms.length){out.textContent=t;return}if(ms[0].index){let intro=document.createElement("p");intro.textContent=t.slice(0,ms[0].index).trim();out.appendChild(intro)}ms.forEach((m,i)=>{let block=t.slice(m.index,i+1<ms.length?ms[i+1].index:t.length).trim(),card=document.createElement("div");card.className="scene-card";let h=document.createElement("h3");h.textContent=m[0].replace(/[:：-]/,"").trim();let body=document.createElement("div");body.className="scene-prompt";body.textContent=block.slice(m[0].length).trim();let b=document.createElement("button");b.textContent="Salin prompt "+h.textContent;b.onclick=async()=>{await navigator.clipboard.writeText(block);$("status").textContent=h.textContent+" disalin."};card.append(h,body,b);out.appendChild(card)})}
+function renderResult(t){let out=$("output");out.innerHTML="";let re=/SCENE\s+\d+\s*[:：-]/gi,ms=[...t.matchAll(re)];if(!ms.length){out.textContent=t;return}if(ms[0].index){let intro=document.createElement("div");intro.className="intro-block";intro.textContent=t.slice(0,ms[0].index).trim();out.appendChild(intro)}ms.forEach((m,i)=>{let block=t.slice(m.index,i+1<ms.length?ms[i+1].index:t.length).trim(),card=document.createElement("div");card.className="scene-card";let h=document.createElement("h3");h.textContent=m[0].replace(/[:：-]/,"").trim();let body=document.createElement("div");body.className="scene-prompt";body.textContent=block.slice(m[0].length).trim();let b=document.createElement("button");b.textContent="▢ Salin Prompt";b.onclick=async()=>{await navigator.clipboard.writeText(block);$("status").textContent=h.textContent+" berhasil disalin."};card.append(h,body,b);out.appendChild(card)})}
 $("generate").onclick=async()=>{if(!$("product").value.trim()){$("status").textContent="Nama produk wajib diisi.";return}let b=$("generate");b.disabled=true;$("status").textContent="Sedang membuat konten...";try{let payload={product:$("product").value,dna:$("dna").value,characterName:$("characterName").value,character:$("character").value,characterClothing:$("characterClothing").value,platform:$("platform").value,duration:$("duration").value,scenes:$("scenes").value,style:$("style").value,background:$("background").value,characterPhoto};let r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal");renderResult(d.result||"Tidak ada hasil");$("status").textContent="Selesai. Salin prompt per scene menggunakan tombol masing-masing."}catch(e){$("status").textContent=e.message}finally{b.disabled=false}};
 $("copyAll").onclick=async()=>{await navigator.clipboard.writeText($("output").innerText);$("status").textContent="Semua hasil disalin."};
-</script></body></html>
+</script>
+</body></html>

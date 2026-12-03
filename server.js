@@ -67,7 +67,7 @@ Tandai bagian yang perlu dikonfirmasi.
 `;
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: model: "gemini-3.5-flash-lite",
       contents: prompt,
       config: {
         systemInstruction:

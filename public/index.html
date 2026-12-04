@@ -144,7 +144,6 @@ button:active{transform:scale(.99)}button:disabled{opacity:.55;cursor:wait}
   </section>
  </div>
 </main>
-let accountToken = localStorage.getItem("bt_token") || "";
 
 const originalFetch = window.fetch.bind(window);
 
@@ -240,8 +239,10 @@ document.getElementById("claimAdmin").onclick = async () => {
   }
 };
 
-updateAccountStatus();
  <script>
+
+  let accountToken = localStorage.getItem("bt_token") || "";
+
 const $=id=>document.getElementById(id);let productPhoto=null,characterPhoto=null;
 const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 $("photo").onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>6*1024*1024){$("status").textContent="Pilih foto produk JPG, PNG, atau WEBP maksimal 6 MB." ;e.target.value="";return}try{let u=await readFile(f);productPhoto={mimeType:f.type,data:u.split(",")[1]};$("preview").src=u;$("preview").style.display="block";$("combinedProductPreview").src=u;$("combinedProductPreview").style.display="block";$("productPreviewLabel").textContent=f.name;$("status").textContent="Foto produk siap."}catch(_){$("status").textContent="Gagal membaca foto produk."}};

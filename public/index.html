@@ -251,7 +251,114 @@ $("removePhoto").onclick=()=>{characterPhoto=null;$("characterPhoto").value="";$
 
 
 
-function renderResult(t){let clean=s=>s.replace(/```[a-zA-Z0-9_-]*\s*/g,"").replace(/```/g,"").replace(/^\s*---+\s*$/gm,"").replace(/^\s*#{1,6}\s*/gm,"").replace(/\*\*/g,"").trim();t=clean(t);let out=$("output");out.innerHTML="";let re=/SCENE\s+\d+\s*[:：-]/gi,ms=[...t.matchAll(re)];if(!ms.length){out.textContent=t;return}if(ms[0].index){let intro=document.createElement("div");intro.className="intro-block";intro.textContent=clean(t.slice(0,ms[0].index));out.appendChild(intro)}ms.forEach((m,i)=>{let block=clean(t.slice(m.index,i+1<ms.length?ms[i+1].index:t.length)),card=document.createElement("div");card.className="scene-card";let h=document.createElement("h3");h.textContent=m[0].replace(/[:：-]/,"").trim();let body=document.createElement("div");body.className="scene-prompt";body.textContent=clean(block.slice(m[0].length));let b=document.createElement("button");b.textContent="▢ Salin Prompt";b.onclick=async()=>{await navigator.clipboard.writeText(block);$("status").textContent=h.textContent+" berhasil disalin."};card.append(h,body,b);out.appendChild(card)})}
+
+function renderResult(t) {
+  const out = $("output");
+  out.innerHTML = "";
+
+  let text = String(t || "")
+    .replace(/```[a-zA-Z0-9_-]*\s*/g, "")
+    .replace(/```/g, "")
+    .replace(/^\s*#{1,6}\s*/gm, "")
+    .replace(/\*\*/g, "")
+    .trim();
+
+  text = text
+    .replace(/\s+(?=(IDE CERITA|HOOK|CAPTION|CTA|HASHTAG)\s*:)/gi, "\n")
+    .replace(/\s+(?=SCENE\s+\d+\b)/gi, "\n\n")
+    .replace(/\s+(?=GOOGLE FLOW PROMPT\s*:)/gi, "\n");
+
+  function addSection(title, content, className) {
+    if (!content.trim()) return;
+
+    const card = document.createElement("div");
+    card.className = className || "scene-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const body = document.createElement("div");
+    body.className = "scene-prompt";
+    body.textContent = content.trim();
+
+    card.append(heading, body);
+    out.appendChild(card);
+  }
+
+  const sceneRegex = /^SCENE\s+\d+[^\n]*/gim;
+  const scenes = [...text.matchAll(sceneRegex)];
+
+  const intro = scenes.length
+    ? text.slice(0, scenes[0].index).trim()
+    : text;
+
+  if (intro) {
+    const parts = intro.split(
+      /(?=(?:IDE CERITA|HOOK|CAPTION|CTA|HASHTAG)\s*:)/i
+    );
+
+    parts.forEach(part => {
+      const cleaned = part.trim();
+      if (!cleaned) return;
+
+      const match = cleaned.match(
+        /^(IDE CERITA|HOOK|CAPTION|CTA|HASHTAG)\s*:\s*/i
+      );
+
+      if (match) {
+        addSection(
+          match[1].toUpperCase(),
+          cleaned.slice(match[0].length),
+          "intro-block"
+        );
+      } else {
+        addSection("PENGANTAR", cleaned, "intro-block");
+      }
+    });
+  }
+
+  scenes.forEach((scene, index) => {
+    const start = scene.index + scene[0].length;
+    const end = index + 1 < scenes.length
+      ? scenes[index + 1].index
+      : text.length;
+
+    let content = text.slice(start, end).trim();
+
+    const heading = document.createElement("h3");
+    heading.textContent = scene[0].trim();
+
+    const card = document.createElement("div");
+    card.className = "scene-card";
+
+    const body = document.createElement("div");
+    body.className = "scene-prompt";
+
+    content = content.replace(
+      /^GOOGLE FLOW PROMPT\s*:\s*/i,
+      ""
+    );
+
+    body.textContent = content;
+
+    const button = document.createElement("button");
+    button.textContent = "▢ Salin Prompt";
+
+    button.onclick = async () => {
+      await navigator.clipboard.writeText(content);
+      $("status").textContent =
+        scene[0].trim() + " berhasil disalin.";
+    };
+
+    card.append(heading, body, button);
+    out.appendChild(card);
+  });
+
+  if (!text.trim()) {
+    out.textContent = "Belum ada hasil.";
+  }
+}
+
 
  
 $("generate").onclick=async()=>{if(!$("product").value.trim()){$("status").textContent="Nama produk wajib diisi.";return}let b=$("generate");b.disabled=true;$("status").textContent="Sedang membuat konten...";try{let payload={product:$("product").value,dna:$("dna").value,characterName:$("characterName").value,character:$("character").value,characterClothing:$("characterClothing").value,platform:$("platform").value,duration:$("duration").value,scenes:$("scenes").value,style:$("style").value,background:$("background").value,customStory:$("customStory").value,productPhoto,characterPhoto};let r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}),d=await r.json();if(!r.ok)throw Error(d.error||"Permintaan gagal");renderResult(d.result||"Tidak ada hasil");$("status").textContent="Selesai. Salin prompt per scene menggunakan tombol masing-masing."}catch(e){$("status").textContent=e.message}finally{b.disabled=false}};

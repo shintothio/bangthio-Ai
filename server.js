@@ -180,7 +180,27 @@ FOTO KARAKTER TERLAMPIR: ${hasCharacterPhoto ? "YA. Foto karakter adalah referen
 ATURAN KETAT KESETIAAN FOTO REFERENSI — PRIORITAS TERTINGGI:
 1. FOTO PRODUK: jadikan foto produk terlampir sebagai sumber kebenaran visual utama. Reproduksi produk sedekat mungkin dengan foto asli; jangan mendesain ulang, mengubah model, bentuk, siluet, proporsi, warna, corak, bahan, tekstur, jahitan, aksesori, jumlah komponen, logo, tulisan, label, atau kemasan. Jangan menambahkan fitur/detail yang tidak terlihat. Jangan mengganti produk dengan produk generik yang mirip.
 2. PRODUK DI SETIAP SCENE: tampilkan produk yang sama persis secara visual. Pertahankan orientasi dan detail yang terlihat; jangan membalik logo/tulisan, jangan mengubah warna karena pencahayaan dramatis, dan jangan menutupi ciri pembeda produk. Jika detail tidak terlihat pada foto, jangan mengarangnya.
-3. FOTO KARAKTER: gunakan orang pada foto terlampir sebagai karakter yang sama di seluruh scene. Pertahankan wajah dan ciri yang terlihat: bentuk wajah, jarak dan bentuk mata, alis, hidung, bibir, rahang, telinga, warna/tekstur kulit, garis rambut, gaya dan warna rambut, serta perkiraan usia tampak. Dilarang face-swap, mengganti pemeran, mempercantik secara berlebihan, mengubah etnisitas/usia tampak, atau menciptakan wajah baru.
+3. FOTO KARAKTER: gunakan orang pada foto terlampir sebagai karakter yang sama di seluruh scene. Pertahankan wajah dan ciri yang terlihat: bentuk wajah, jarak dan bentuk mata, alis, hidung, bibir, rahang, telinga, warna/tekstur kulit, garis rambut, gaya dan warna rambut, serta perkiraan usia tampak. Dilarang face-swap, mengganti pemeran, mempercantik secara berlebihan, mengubah etnisitas/usia tampak, atau menciptakan wajah baru.ATURAN WAJIB IDENTITAS KARAKTER:
+Jika foto karakter dilampirkan, foto tersebut adalah
+satu-satunya sumber identitas karakter.
+
+DILARANG:
+- Mengarang usia karakter.
+- Mengubah bentuk wajah, mata, hidung, dan bibir.
+- Mengubah warna dan model rambut.
+- Membuat wajah baru yang hanya mirip secara umum.
+- Mengubah warna kulit dan penampilan usia.
+- Menggunakan deskripsi karakter yang bertentangan
+  dengan foto referensi.
+
+SETIAP SCENE:
+Gunakan orang yang sama persis berdasarkan foto
+referensi. Jangan membuat ulang identitas wajah.
+Pertahankan ciri wajah dan penampilan secara konsisten
+dari frame pertama sampai frame terakhir.
+
+Jangan menuliskan usia numerik jika tidak diberikan
+secara eksplisit oleh pengguna.
 4. KARAKTER DI SETIAP SCENE: tulis ulang instruksi konsistensi identitas karakter di dalam setiap prompt scene yang mandiri. Pertahankan pakaian, aksesori, dan proporsi tubuh sesuai referensi kecuali pengguna meminta perubahan.
 5. KOMPOSISI: karakter boleh berubah pose, ekspresi, atau sudut kamera secara wajar, tetapi identitas wajah dan produk tidak boleh berubah. Hindari close-up yang mengubah ciri wajah atau sudut yang membuat logo/produk keliru.
 6. INTERAKSI FISIK: tangan harus menggenggam/menyentuh produk secara anatomis wajar. Jari tidak boleh menembus produk, kaca, pintu showcase, meja, atau permukaan apa pun. Objek harus tetap solid dengan kontak dan bayangan yang masuk akal.

@@ -281,71 +281,8 @@ Tandai informasi produk yang perlu dikonfirmasi.
 `;
 }
 
- {
-  return `
-Buat paket konten affiliate ${platform} berbahasa Indonesia.
-
-PRODUK: ${product}
-DETAIL PRODUK YANG DIKETAHUI: ${dna || "Belum diberikan"}
-FOTO PRODUK TERLAMPIR: ${hasProductPhoto ? "YA. Foto produk adalah referensi visual utama." : "TIDAK."}
-
-DURASI TOTAL: ${duration} detik
-JUMLAH SCENE: ${scenes}
-GAYA: ${style}
-LATAR: ${background}
-IDE CERITA CUSTOM: ${customStory || "Tidak ada; buat ide kreatif berdasarkan produk."}
-Jika ide custom diisi, ikuti inti cerita pengguna dan kembangkan menjadi scene tanpa mengubah maksudnya.
-
-KARAKTER: ${characterName || "Belum ditentukan"}
-DESKRIPSI KARAKTER: ${character || "Tidak ada"}
-PAKAIAN: ${characterClothing || "Sesuai konsep"}
-FOTO KARAKTER TERLAMPIR: ${hasCharacterPhoto ? "YA. Foto karakter adalah referensi identitas visual utama." : "TIDAK."}
-
-ATURAN KETAT KESETIAAN FOTO REFERENSI — PRIORITAS TERTINGGI:
-1. FOTO PRODUK: jadikan foto produk terlampir sebagai sumber kebenaran visual utama. Reproduksi produk sedekat mungkin dengan foto asli; jangan mendesain ulang, mengubah model, bentuk, siluet, proporsi, warna, corak, bahan, tekstur, jahitan, aksesori, jumlah komponen, logo, tulisan, label, atau kemasan. Jangan menambahkan fitur/detail yang tidak terlihat. Jangan mengganti produk dengan produk generik yang mirip.
-2. PRODUK DI SETIAP SCENE: tampilkan produk yang sama persis secara visual. Pertahankan orientasi dan detail yang terlihat; jangan membalik logo/tulisan, jangan mengubah warna karena pencahayaan dramatis, dan jangan menutupi ciri pembeda produk. Jika detail tidak terlihat pada foto, jangan mengarangnya.
-3. FOTO KARAKTER: gunakan orang pada foto terlampir sebagai karakter yang sama di seluruh scene. Pertahankan wajah dan ciri yang terlihat: bentuk wajah, jarak dan bentuk mata, alis, hidung, bibir, rahang, telinga, warna/tekstur kulit, garis rambut, gaya dan warna rambut, serta perkiraan usia tampak. Dilarang face-swap, mengganti pemeran, mempercantik secara berlebihan, mengubah etnisitas/usia tampak, atau menciptakan wajah baru.ATURAN WAJIB IDENTITAS KARAKTER:
-Jika foto karakter dilampirkan, foto tersebut adalah
-satu-satunya sumber identitas karakter.
-
-DILARANG:
-- Mengarang usia karakter.
-- Mengubah bentuk wajah, mata, hidung, dan bibir.
-- Mengubah warna dan model rambut.
-- Membuat wajah baru yang hanya mirip secara umum.
-- Mengubah warna kulit dan penampilan usia.
-- Menggunakan deskripsi karakter yang bertentangan
-  dengan foto referensi.
-
-SETIAP SCENE:
-Gunakan orang yang sama persis berdasarkan foto
-referensi. Jangan membuat ulang identitas wajah.
-Pertahankan ciri wajah dan penampilan secara konsisten
-dari frame pertama sampai frame terakhir.
-
-Jangan menuliskan usia numerik jika tidak diberikan
-secara eksplisit oleh pengguna.
-4. KARAKTER DI SETIAP SCENE: tulis ulang instruksi konsistensi identitas karakter di dalam setiap prompt scene yang mandiri. Pertahankan pakaian, aksesori, dan proporsi tubuh sesuai referensi kecuali pengguna meminta perubahan.
-5. KOMPOSISI: karakter boleh berubah pose, ekspresi, atau sudut kamera secara wajar, tetapi identitas wajah dan produk tidak boleh berubah. Hindari close-up yang mengubah ciri wajah atau sudut yang membuat logo/produk keliru.
-6. INTERAKSI FISIK: tangan harus menggenggam/menyentuh produk secara anatomis wajar. Jari tidak boleh menembus produk, kaca, pintu showcase, meja, atau permukaan apa pun. Objek harus tetap solid dengan kontak dan bayangan yang masuk akal.
-7. KONTINUITAS: jaga identitas karakter, produk, pakaian, skala, lokasi, pencahayaan, dan gaya visual antarscene.
-8. Sertakan frasa instruksi eksplisit dalam setiap prompt Google Flow: "Use the attached product reference image as the exact product design; do not redesign or alter any visible detail. Use the attached character reference image as the same person's identity; preserve the face and appearance consistently across frames."
-9. Jangan mengklaim hasil pasti identik 100%; prioritaskan kemiripan visual setinggi mungkin berdasarkan referensi yang diberikan.
-
-FORMAT WAJIB:
-Buat ide cerita dan hook singkat.
-Kemudian setiap scene harus memakai format:
-
-SCENE 1:
-GOOGLE FLOW PROMPT:
-[Tulis SATU prompt lengkap siap ditempel ke Google Flow. Deskripsi visual, kamera, gerakan, ekspresi, pencahayaan, dan arahan teknis dalam bahasa Inggris. Dialog yang diucapkan harus berbahasa Indonesia dan ditulis langsung di dalam prompt dengan tanda kutip. Sertakan durasi scene, instruksi spoken dialogue dan lip-sync. Dialog tidak boleh diulang.]
-
-Ulangi sesuai jumlah scene. Setiap scene harus mandiri dan bisa disalin sendiri, tetapi wajah karakter, pakaian, produk, dan visual tetap konsisten.
-Jangan buat bagian dialog terpisah. Dialog wajib menyatu di dalam GOOGLE FLOW PROMPT.
-Setelah semua scene, buat CAPTION & CTA terpisah. Caption, CTA, dan hashtag tidak boleh masuk ke prompt scene.
-Tandai informasi produk yang perlu dikonfirmasi.
-`;
-}
+ 
+  
 
 const port = process.env.PORT || 3000;
 app.listen(port, "0.0.0.0", () => {

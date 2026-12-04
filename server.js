@@ -240,20 +240,20 @@ ${characterRules}
 
 ATURAN DIALOG DAN TIMING — WAJIB:
 
-1. Dialog harus mengisi durasi scene secara efektif.
-2. Untuk scene 10 detik, target 20–26 kata Bahasa Indonesia.
-3. Mulai bicara maksimal 0,5 detik setelah scene dimulai.
-4. Hindari intro diam dan jeda kosong.
-5. Gunakan tempo bicara natural, lancar, dan energik.
-6. Jangan berhenti terlalu lama di antara kalimat.
-7. Dialog harus selesai sebelum durasi scene berakhir.
-8. Lip-sync harus mengikuti seluruh dialog.
-9. Dialog setiap scene harus berbeda dan tidak berulang.
-10. Sesuaikan jumlah kata dengan durasi scene.
-11. Jangan memaksakan kecepatan bicara hingga terdengar tidak alami.
+1. Untuk scene berdurasi 10 detik, buat dialog Bahasa Indonesia sepanjang 24–30 kata.
+2. Hitung jumlah kata dialog sebelum menyelesaikan output. Jika kurang dari 24 kata, revisi dan lengkapi dialog. Jika lebih dari 30 kata, ringkas tanpa menghilangkan pesan utama.
+3. Sesuaikan jumlah kata secara proporsional untuk durasi scene selain 10 detik.
+4. Mulai berbicara maksimal 0,5 detik setelah scene dimulai.
+5. Dialog disampaikan dengan tempo natural, lancar, dan energik.
+6. Hindari intro diam, jeda kosong, dan jeda antarkalimat yang tidak perlu.
+7. Selesaikan seluruh dialog sebelum scene berakhir.
+8. Pastikan gerakan bibir mengikuti dialog sepanjang ucapan.
+9. Dialog setiap scene harus berbeda, relevan dengan adegan, dan tidak berulang.
+10. Jangan memaksakan kecepatan bicara hingga terdengar tidak alami. Jika dialog terlalu padat, sederhanakan kalimat sambil tetap mengutamakan kewajaran ucapan.
+11. Jangan mengarang fitur, manfaat, atau klaim produk yang tidak diberikan pengguna.
 
 INSTRUKSI GOOGLE FLOW:
-"Begin speaking within the first 0.5 seconds. Maintain continuous natural Indonesian speech with only brief natural breaths, no unnecessary pauses or silent gaps. Complete the full dialogue before the end of the 10-second scene. Accurate Indonesian lip-sync throughout."
+"Begin speaking within the first 0.5 seconds. Deliver natural, fluent Indonesian speech with minimal natural breathing pauses and no unnecessary silent gaps. Complete the dialogue before the 10-second scene ends. Maintain accurate lip-sync throughout the spoken dialogue."
 
 ATURAN KONTINUITAS:
 1. Identitas karakter harus konsisten dari scene pertama sampai terakhir.

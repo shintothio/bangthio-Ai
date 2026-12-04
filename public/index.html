@@ -144,7 +144,7 @@ button:active{transform:scale(.99)}button:disabled{opacity:.55;cursor:wait}
   </section>
  </div>
 </main>
-
+<script>
 const originalFetch = window.fetch.bind(window);
 
 window.fetch = (url, options = {}) => {
@@ -239,9 +239,9 @@ document.getElementById("claimAdmin").onclick = async () => {
   }
 };
 
- <script>
-
-  let accountToken = localStorage.getItem("bt_token") || "";
+ 
+let accountToken = localStorage.getItem("bt_token") || "";
+ 
 
 const $=id=>document.getElementById(id);let productPhoto=null,characterPhoto=null;
 const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});

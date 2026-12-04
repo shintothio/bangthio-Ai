@@ -238,6 +238,23 @@ ${productRules}
 
 ${characterRules}
 
+ATURAN DIALOG DAN TIMING — WAJIB:
+
+1. Dialog harus mengisi durasi scene secara efektif.
+2. Untuk scene 10 detik, target 20–26 kata Bahasa Indonesia.
+3. Mulai bicara maksimal 0,5 detik setelah scene dimulai.
+4. Hindari intro diam dan jeda kosong.
+5. Gunakan tempo bicara natural, lancar, dan energik.
+6. Jangan berhenti terlalu lama di antara kalimat.
+7. Dialog harus selesai sebelum durasi scene berakhir.
+8. Lip-sync harus mengikuti seluruh dialog.
+9. Dialog setiap scene harus berbeda dan tidak berulang.
+10. Sesuaikan jumlah kata dengan durasi scene.
+11. Jangan memaksakan kecepatan bicara hingga terdengar tidak alami.
+
+INSTRUKSI GOOGLE FLOW:
+"Begin speaking within the first 0.5 seconds. Maintain continuous natural Indonesian speech with only brief natural breaths, no unnecessary pauses or silent gaps. Complete the full dialogue before the end of the 10-second scene. Accurate Indonesian lip-sync throughout."
+
 ATURAN KONTINUITAS:
 1. Identitas karakter harus konsisten dari scene pertama sampai terakhir.
 2. Produk harus mempertahankan desain yang sama pada setiap scene.

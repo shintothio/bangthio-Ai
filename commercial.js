@@ -268,7 +268,10 @@ module.exports = function installCommercial(app) {
 
         if (!user) return res.status(401).json({ error: "Silakan login." });
         if (!user.lifetime_access && user.role !== "admin")
-          return res.status(403).json({ error: "Akses belum aktif. Hubungi admin." });
+          return res.status(403).json({ error: "Akses belum aktif. Hubungi admin." });if (user.role === "admin") {
+  req.user = user;
+  return next();
+}
 
         const column = kind === "generate" ? "generations" : "previews";
         const limit = kind === "generate" ? generateLimit : previewLimit;
